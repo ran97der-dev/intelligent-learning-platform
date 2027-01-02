@@ -45,3 +45,4 @@ window.roadmapSpot=()=>{
   drag(spot,e=>{spot.style.left=e.clientX-110+'px';spot.style.top=e.clientY-110+'px'});
 };
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools7.js'}));
