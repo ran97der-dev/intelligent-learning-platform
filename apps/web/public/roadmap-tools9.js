@@ -28,3 +28,4 @@ window.roadmapPaste=()=>{
   (pages[p]||=[]).push(...copy);commit(p,before);S.tool='lasso';sel=copy;save();bar();draw(p);selectionMenu(p);
 };
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools10.js'}));
