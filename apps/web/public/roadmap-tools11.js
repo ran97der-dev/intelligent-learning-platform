@@ -33,3 +33,4 @@ window.roadmapVersions=()=>{
     const before=snap(p);pages[p]=structuredClone(v.items);sel=[];commit(p,before);save();draw(p);note('استُعيدت النسخة، ويمكنك التراجع')});
 };
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools12.js'}));
