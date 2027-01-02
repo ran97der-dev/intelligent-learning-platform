@@ -34,3 +34,4 @@ new MutationObserver(()=>{
 
 try{if(!localStorage.nbTipSeen){localStorage.nbTipSeen='1';note('كل الأدوات الإضافية في القائمة، وفيها خانة بحث. اسحب ⠿ لنقل الشريط.')}}catch{}
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools11.js'}));
