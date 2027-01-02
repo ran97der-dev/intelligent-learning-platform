@@ -57,3 +57,4 @@ window.roadmapShapes=()=>{
   for(const[name,parts]of Object.entries(SHAPES))el('button',{type:'button',textContent:name,onclick:()=>insert(parts)},pop).style.cssText='width:auto;padding:0 10px';
 };
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools4.js'}));

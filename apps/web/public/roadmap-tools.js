@@ -11,7 +11,7 @@ const dense=q=>q.flatMap((a,i)=>{const b=q[i+1];if(!b)return[a];const n=Math.cei
 const baseCommit=commit;
 commit=function(p,before){
   const list=pages[p]||[],last=list[list.length-1];
-  if(S.scribble!==false&&last&&!last.shape&&!last.poly&&FREE.includes(last.t)&&last.t!=='hl'&&list.length===JSON.parse(before).length+1&&isScribble(last.q)){
+  if(S.scribble!==false&&last&&!last.shape&&!last.poly&&!last.g&&FREE.includes(last.t)&&last.t!=='hl'&&list.length===JSON.parse(before).length+1&&isScribble(last.q)){
     const marks=dense(last.q);
     const hit=list.filter(s=>s!==last&&FREE.includes(s.t)&&!s.shape&&!s.lock&&layerOfStroke(s)===layerOfStroke(last)&&dense(s.q).some(pt=>marks.some(m=>Math.hypot(m[0]-pt[0],m[1]-pt[1])<9)));
     if(hit.length)pages[p]=list.filter(s=>s!==last&&!hit.includes(s));
