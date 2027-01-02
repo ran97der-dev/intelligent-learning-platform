@@ -44,3 +44,4 @@ window.roadmapPlot=()=>form('مثال: x^2/4-3 أو sin(x)',[['ارسم',v=>plot
 window.roadmapChart=()=>form('مثال: أحمد:5، سارة:8',[['أعمدة',chart(bars)],['دائري',chart(pie)]]);
 window.roadmapTable=()=>form('صفوف×أعمدة، مثال: 4×3',[['أدرج',v=>{const[r,c]=v.split(/[x×*]/).map(Number);if(!(r>0&&r<=15&&c>0&&c<=8))throw 0;table(r|0,c|0)}]]);
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools8.js'}));
