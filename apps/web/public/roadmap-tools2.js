@@ -6,7 +6,7 @@ const names2={fountain:'حبر',ball:'جاف',pencil:'رصاص',marker:'مارك
 const prevCommit=commit;
 commit=function(p,before){
   const list=pages[p]||[],ring=list[list.length-1];
-  if(S.circleSelect&&ring&&!ring.shape&&FREE.includes(ring.t)&&ring.t!=='hl'&&list.length===JSON.parse(before).length+1){
+  if(S.circleSelect&&ring&&!ring.shape&&!ring.poly&&FREE.includes(ring.t)&&ring.t!=='hl'&&list.length===JSON.parse(before).length+1){
     const q=ring.q,X=q.map(a=>a[0]),Y=q.map(a=>a[1]),w=Math.max(...X)-Math.min(...X),h=Math.max(...Y)-Math.min(...Y);
     const len=q.reduce((n,a,i)=>i?n+Math.hypot(a[0]-q[i-1][0],a[1]-q[i-1][1]):0,0);
     const closed=Math.hypot(q[0][0]-q.at(-1)[0],q[0][1]-q.at(-1)[1])<.2*Math.hypot(w,h);
@@ -46,3 +46,4 @@ document.body.dataset.bar=S.barAt||'top';
 window.roadmapBar=()=>{S.barAt=order[(order.indexOf(S.barAt||'top')+1)%4];document.body.dataset.bar=S.barAt;save();note('شريط الأدوات: '+labels[S.barAt])};
 window.roadmapCircle=()=>{S.circleSelect=!S.circleSelect;save();note(S.circleSelect?'الدائرة للتحديد: مفعّلة':'الدائرة للتحديد: متوقفة')};
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools3.js'}));
