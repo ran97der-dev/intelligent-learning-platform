@@ -65,3 +65,4 @@ window.roadmapTimer=()=>{
 };
 window.roadmapScribble=()=>{S.scribble=S.scribble===false;save();note(S.scribble?'الشطب للمسح: مفعّل':'الشطب للمسح: متوقف')};
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools2.js'}));
