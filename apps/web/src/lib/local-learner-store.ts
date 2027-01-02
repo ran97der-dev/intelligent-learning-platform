@@ -280,9 +280,12 @@ export function loadLocalLearnerWorkspace(
         const activeNotebookId = notebooks.some((notebook) => notebook.id === candidate.activeNotebookId)
           ? candidate.activeNotebookId
           : notebooks[0]?.id ?? "";
-        return notebooks.length === candidate.notebooks.length && activeNotebookId === candidate.activeNotebookId
-          ? candidate
-          : { ...candidate, notebooks, activeNotebookId };
+        if (notebooks.length === candidate.notebooks.length && activeNotebookId === candidate.activeNotebookId) return candidate;
+        // Links to a removed notebook would make every later save fail validation.
+        const kept = new Set(notebooks.map((notebook) => notebook.id));
+        const progress = Object.fromEntries(Object.entries(candidate.progress as Record<string, NotebookProgress>).filter(([id]) => kept.has(id)));
+        const currentPage = activeNotebookId === candidate.activeNotebookId ? candidate.currentPage : 1;
+        return { ...candidate, notebooks, progress, activeNotebookId, currentPage };
       }
     }
     if (parsedSuccessfully) preserveDamagedWorkspace(raw);
@@ -308,6 +311,9 @@ export function loadLocalLearnerWorkspace(
       key.startsWith(`${notebook.id}:page:`) && (drawings[key]?.length ?? 0) > 0
     );
   });
+
+  // There are no folders on this path, so a folder link would block every save.
+  notebooks = notebooks.map((notebook) => (notebook.folderId ? { ...notebook, folderId: null } : notebook));
 
   return {
     learnerId,

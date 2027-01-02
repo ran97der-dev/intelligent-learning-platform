@@ -95,7 +95,7 @@ export default function DashboardScreen({ visit }: { visit: number }) {
     const now = new Date().toISOString();
     try {
       const saved = loadLocalLearnerWorkspace([]);
-      const note = { id, title: `سبورة ${board.name}`, subject: "سبورة", meta: "سبورة", date: "Today", template: `board-${board.id}`, pageCount: 1, folderId: activeFolderId, createdAt: now, lastActivityAt: now };
+      const note = { id, title: `سبورة ${board.name}`, subject: "سبورة", meta: "سبورة", date: "Today", template: `board-${board.id}`, pageCount: 1, folderId: saved.folders.some((folder) => folder.id === activeFolderId) ? activeFolderId : null, createdAt: now, lastActivityAt: now };
       saveLocalLearnerWorkspace({ ...saved, notebooks: [...saved.notebooks, note], activeNotebookId: id, currentPage: 1 });
     } catch (error) {
       window.alert(error instanceof Error ? error.message : "تعذر إنشاء السبورة على هذا الجهاز.");
