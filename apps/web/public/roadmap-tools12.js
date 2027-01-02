@@ -9,10 +9,10 @@ window.roadmapTemplates=()=>{
   const store=next=>{try{localStorage.nbTpl=JSON.stringify(next);roadmapTemplates()}catch{note('مساحة التخزين لا تكفي لحفظ القالب')}};
   panel();
   const name=el('input',{placeholder:'اسم القالب',maxLength:30},pop);name.style.cssText='width:150px;font-size:16px';name.onkeydown=e=>e.stopPropagation();
-  button('احفظ هذه الصفحة قالباً',()=>{const items=pages[cur]||[];if(!items.length){note('الصفحة فارغة');return}store([...list,{name:name.value.trim()||'قالب '+(list.length+1),items}])});
+  button('احفظ هذه الصفحة قالباً',()=>{const items=(pages[cur]||[]).filter(s=>s.t!=='tpl');if(!items.length){note('الصفحة فارغة');return}store([...list,{name:name.value.trim()||'قالب '+(list.length+1),items}])});
   list.forEach((t,i)=>{
     button(t.name,()=>{const p=cur,before=snap(p),g='g'+Math.random().toString(36).slice(2,9);
-      (pages[p]||=[]).push(...structuredClone(t.items).map(s=>({...s,g:s.g?s.g+g:undefined,layer:S.layer})));commit(p,before);save();draw(p);pop.style.display='none'});
+      (pages[p]||=[]).push(...structuredClone(t.items).filter(s=>s.t!=='tpl').map(s=>({...s,g:s.g?s.g+g:undefined,layer:S.layer})));commit(p,before);save();draw(p);pop.style.display='none'});
     button('×',()=>store(list.filter((_,j)=>j!==i))).setAttribute('aria-label','حذف القالب '+t.name)});
 };
 
@@ -29,3 +29,4 @@ window.roadmapNotes=()=>{
     b.style.cssText='display:block;width:100%;height:auto;min-height:40px;text-align:right'}
 };
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools13.js'}));
