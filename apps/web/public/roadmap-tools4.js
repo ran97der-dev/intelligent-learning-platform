@@ -53,3 +53,4 @@ document.body.dataset.hand=S.hand||'right';
 window.roadmapRect=()=>{S.rectSelect=!S.rectSelect;S.tool='lasso';save();bar();note(S.rectSelect?'التحديد: مستطيل':'التحديد: حر')};
 window.roadmapHand=()=>{S.hand=S.hand==='left'?'right':'left';S.barAt=S.hand==='left'?'left':'top';document.body.dataset.hand=S.hand;document.body.dataset.bar=S.barAt;save();note(S.hand==='left'?'وضع اليد اليسرى: مفعّل':'وضع اليد اليسرى: متوقف')};
 })();
+document.head.append(Object.assign(document.createElement('script'),{src:'roadmap-tools5.js'}));
